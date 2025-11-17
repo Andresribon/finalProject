@@ -1,0 +1,105 @@
+html{
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #dedede;
+    padding: 5px;
+    margin: 15px;
+    font-size: 25px;
+    font-family: Arial, sans-serif;
+}
+
+h1 {
+    text-align: center;
+    font-family: Arial, sans-serif;
+    font-size: 1.95em;
+}
+
+h2{
+    text-align:center;
+}
+
+li{
+    margin-top: 20px;
+}
+
+/* Mobile-first gallery: single column with 10px gaps */
+.grid{
+    display: grid;
+    grid-template-columns: 1fr; /* one column for mobile-first */
+    gap: 10px; /* 10px between rows and columns */
+}
+
+/* Figure and image styling (base) */
+.grid figure{
+    margin: 0;
+    background: #ffffff;
+    padding: 6px;
+}
+
+.grid figcaption{
+    text-align: center;
+    padding-top: 6px;
+    color: #000;
+}
+
+img{
+    border: 5px solid blue;
+    border-radius: 35px; /* default rounded corners on mobile */
+    width: 100%;
+    display: block;
+}
+
+.label{
+    text-align: center;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+}
+
+/* Accessibility: reduce motion — remove smooth scrolling and animations/transitions */
+@media (prefers-reduced-motion: reduce) {
+    html{
+        scroll-behavior: auto; /* remove smooth scrolling */
+    }
+    *{
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* Tablet: >= 772px — two-column grid, circular images, last figure spans both columns */
+@media (min-width: 772px) {
+    .grid{
+        grid-template-columns: repeat(2, 1fr);
+    }
+    img{
+        border-radius: 50%; /* circular */
+    }
+    .grid figure:last-child{
+        grid-column: 1 / -1; /* last figure occupies both columns */
+    }
+}
+
+/* Large screens: >= 992px — every third figure occupies both columns; remove border-radius */
+@media (min-width: 992px) {
+    .grid figure:nth-child(3n){
+        grid-column: 1 / -1; /* each third figure spans both columns */
+    }
+    img{
+        border-radius: 0; /* remove rounded corners */
+    }
+}
+
+/* Dark mode: change figure background, text color, and image border color */
+@media (prefers-color-scheme: dark) {
+    body{
+        background-color: #121212;
+        color: #eee;
+    }
+    .grid figure{
+        background: #111; /* dark background for figures */
+        color: #ffec99; /* lighter (slightly yellowish) font color */
+    }
+    .grid figcaption{ color: #ffec99; }
+    img{ border-color: #000; }
+}
